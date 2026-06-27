@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Failed Emails | Business Loan Marketing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-layout page-transition">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header"><a class="app-brand" href="dashboard.html"><span class="logo-mark"><i class="fa-solid fa-chart-line"></i></span><span class="brand-text">CapitalFlow <small>Loan Marketing</small></span></a><button class="icon-button sidebar-toggle" type="button" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button></div>
+      <nav class="sidebar-nav"><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></a><a class="nav-link" href="create-campaign.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Create Campaign</span></a><a class="nav-link" href="campaign-history.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Campaign History</span></a><a class="nav-link active" href="failed-emails.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Failed Emails</span></a><a class="nav-link" href="email-settings.html"><i class="fa-solid fa-envelope-open-text"></i><span>Email Settings</span></a><a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-header"><div class="page-title"><p class="eyebrow">Delivery Exceptions</p><h1>Failed Emails</h1><p>Review failed deliveries, retry contacts, and export cleanup reports.</p></div><div class="header-actions"><button id="retryAll" class="primary-button small ripple-button" type="button"><i class="fa-solid fa-rotate-right"></i>Retry All</button><button class="icon-button theme-toggle tooltip" type="button" aria-label="Toggle dark mode" data-tooltip="Dark mode"><i class="fa-solid fa-moon"></i></button></div></header>
+      <main class="main-content">
+        <article class="panel table-panel">
+          <div class="section-heading table-heading"><div><p class="eyebrow">Failures</p><h2>Delivery Failure Queue</h2></div><div class="table-tools"><input id="failedSearch" type="search" placeholder="Search"><select id="reasonFilter" aria-label="Filter by failure reason"><option>All Reasons</option><option>Invalid Email Address</option><option>Mailbox Full</option><option>Domain Not Found</option><option>Server Rejected Connection</option></select><button id="exportFailed" class="secondary-button" type="button"><i class="fa-solid fa-file-export"></i>Export CSV</button></div></div>
+          <div class="table-scroll"><table id="failedTable"><thead><tr><th>Recipient Email</th><th>Campaign</th><th>Failure Reason</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+        </article>
+      </main>
+      <footer class="app-footer"><span>Business Loan Marketing Portal</span><span>Version 1.0</span><span>&copy; 2026</span></footer>
+    </div>
+  </div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <script src="js/app.js"></script><script src="js/failed.js"></script>
+</body>
+</html>

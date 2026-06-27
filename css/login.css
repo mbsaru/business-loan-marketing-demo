@@ -1,0 +1,156 @@
+.login-page {
+  overflow: hidden;
+  background: #061125;
+}
+
+.login-shell {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+}
+
+.gradient-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.28), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.5), transparent 30%),
+    linear-gradient(135deg, #07111f, #10203f 46%, #0f766e);
+  animation: gradientMove 9s ease-in-out infinite alternate;
+}
+
+.blob {
+  position: absolute;
+  display: block;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.68;
+  animation: floatBlob 9s ease-in-out infinite;
+}
+
+.blob-a {
+  left: 8%;
+  top: 12%;
+  background: rgba(37, 99, 235, 0.42);
+}
+
+.blob-b {
+  right: 10%;
+  bottom: 12%;
+  animation-delay: -2s;
+  background: rgba(34, 197, 94, 0.36);
+}
+
+.blob-c {
+  left: 45%;
+  bottom: -8%;
+  animation-delay: -4s;
+  background: rgba(245, 158, 11, 0.26);
+}
+
+.glass-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 470px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 40px);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(24px);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.brand-lockup h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.55rem, 5vw, 2.45rem);
+  line-height: 1.08;
+}
+
+.login-card .eyebrow {
+  color: #bfdbfe;
+}
+
+.login-form {
+  display: grid;
+  gap: 20px;
+}
+
+.login-form label,
+.login-form .check-control {
+  color: #eef6ff;
+}
+
+.input-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 15px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.92);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.input-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.22);
+  transform: translateY(-1px);
+}
+
+.input-shell i {
+  color: var(--primary);
+}
+
+.input-shell input {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.input-shell input:focus {
+  box-shadow: none;
+}
+
+.password-toggle {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--primary);
+  background: transparent;
+}
+
+.text-link {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.login-form .primary-button {
+  width: 100%;
+}
+
+@keyframes gradientMove {
+  from { transform: scale(1); filter: saturate(1); }
+  to { transform: scale(1.04); filter: saturate(1.25); }
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -30px, 0) scale(1.08); }
+}

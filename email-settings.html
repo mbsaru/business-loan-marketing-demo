@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Settings | Business Loan Marketing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-layout page-transition">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header"><a class="app-brand" href="dashboard.html"><span class="logo-mark"><i class="fa-solid fa-chart-line"></i></span><span class="brand-text">CapitalFlow <small>Loan Marketing</small></span></a><button class="icon-button sidebar-toggle" type="button" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button></div>
+      <nav class="sidebar-nav"><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></a><a class="nav-link" href="create-campaign.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Create Campaign</span></a><a class="nav-link" href="campaign-history.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Campaign History</span></a><a class="nav-link" href="failed-emails.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Failed Emails</span></a><a class="nav-link active" href="email-settings.html"><i class="fa-solid fa-envelope-open-text"></i><span>Email Settings</span></a><a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-header"><div class="page-title"><p class="eyebrow">AWS SES Configuration</p><h1>Email Settings</h1><p>Save demo sender settings locally. No real credentials are required.</p></div><div class="header-actions"><button class="icon-button theme-toggle tooltip" type="button" aria-label="Toggle dark mode" data-tooltip="Dark mode"><i class="fa-solid fa-moon"></i></button><a class="profile-button" href="email-settings.html"><span class="avatar">AR</span><span class="profile-copy">Admin</span></a></div></header>
+      <main class="main-content">
+        <section class="settings-grid">
+          <article class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Configuration</p><h2>AWS SES SMTP Profile</h2></div><span class="status-pill completed">Demo Safe</span></div>
+            <form id="settingsForm" class="page-form">
+              <div class="form-two"><div class="field-group"><label for="awsRegion">AWS Region</label><select id="awsRegion"><option>ap-south-1</option><option>us-east-1</option><option>us-west-2</option><option>eu-west-1</option></select></div><div class="field-group"><label for="smtpHost">SMTP Host</label><input id="smtpHost" type="text" value="email-smtp.ap-south-1.amazonaws.com"></div></div>
+              <div class="form-three"><div class="field-group"><label for="smtpPort">SMTP Port</label><input id="smtpPort" type="number" value="587"></div><div class="field-group"><label for="smtpUsername">SMTP Username</label><input id="smtpUsername" type="text" placeholder="Demo username"></div><div class="field-group"><label for="smtpPassword">SMTP Password</label><input id="smtpPassword" type="password" placeholder="Demo password"></div></div>
+              <div class="form-two"><div class="field-group"><label for="senderName">Sender Name</label><input id="senderName" type="text" value="CapitalFlow Business Loans"></div><div class="field-group"><label for="senderEmail">Sender Email</label><input id="senderEmail" type="email" value="loans@capitalflow.example"></div></div>
+              <div class="action-row"><button class="primary-button ripple-button" type="submit"><i class="fa-solid fa-floppy-disk"></i>Save Configuration</button><button id="testConnection" class="secondary-button" type="button"><i class="fa-solid fa-plug-circle-check"></i>Test Connection</button></div>
+            </form>
+          </article>
+          <aside class="panel ses-card"><div class="section-heading"><div><p class="eyebrow">Status</p><h2>SES Sandbox Demo</h2></div><span class="status-pill completed">Connected</span></div><div class="quota-ring"><span>74%</span></div><dl class="ses-list"><div><dt>Daily Sending Limit</dt><dd>50,000</dd></div><div><dt>Emails Sent Today</dt><dd>36,820</dd></div><div><dt>Remaining Quota</dt><dd>13,180</dd></div></dl><div class="progress-track quota"><span></span></div></aside>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Business Loan Marketing Portal</span><span>Version 1.0</span><span>&copy; 2026</span></footer>
+    </div>
+  </div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <script src="js/app.js"></script><script src="js/settings.js"></script>
+</body>
+</html>

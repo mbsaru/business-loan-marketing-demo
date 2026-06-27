@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Business Loan Marketing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-layout page-transition">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a class="app-brand" href="dashboard.html">
+          <span class="logo-mark"><i class="fa-solid fa-chart-line"></i></span>
+          <span class="brand-text">CapitalFlow <small>Loan Marketing</small></span>
+        </a>
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="create-campaign.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Create Campaign</span></a>
+        <a class="nav-link" href="campaign-history.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Campaign History</span></a>
+        <a class="nav-link" href="failed-emails.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Failed Emails</span></a>
+        <a class="nav-link" href="email-settings.html"><i class="fa-solid fa-envelope-open-text"></i><span>Email Settings</span></a>
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-note">
+          <strong>AWS SES Connected</strong>
+          <span>36,820 emails sent today from a 50,000 daily quota.</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-content">
+      <header class="app-header">
+        <div class="page-title">
+          <p class="eyebrow">Executive Overview</p>
+          <h1>Dashboard</h1>
+          <p>Monitor campaign health, delivery quality, and lead engagement.</p>
+        </div>
+        <div class="header-actions">
+          <label class="search-control" for="globalSearch">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="globalSearch" type="search" placeholder="Search demo data">
+          </label>
+          <button class="icon-button theme-toggle tooltip" type="button" aria-label="Toggle dark mode" data-tooltip="Dark mode"><i class="fa-solid fa-moon"></i></button>
+          <a class="profile-button" href="email-settings.html"><span class="avatar">AR</span><span class="profile-copy">Admin</span></a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="hero-band">
+          <div>
+            <p class="eyebrow">Client Demo</p>
+            <h2>Business loan outreach command center</h2>
+            <p>A polished prototype for launching email campaigns, tracking AWS SES delivery, and acting on failed contacts.</p>
+          </div>
+          <div class="hero-kpi">
+            <span>Delivery Rate</span>
+            <strong>98.6%</strong>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Campaign statistics">
+          <article class="stat-card"><span class="stat-icon blue"><i class="fa-solid fa-bullhorn"></i></span><p>Total Campaigns</p><strong class="counter" data-target="128">0</strong></article>
+          <article class="stat-card"><span class="stat-icon violet"><i class="fa-solid fa-address-book"></i></span><p>Total Contacts Uploaded</p><strong class="counter" data-target="48620">0</strong></article>
+          <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-paper-plane"></i></span><p>Emails Sent</p><strong class="counter" data-target="42180">0</strong></article>
+          <article class="stat-card"><span class="stat-icon teal"><i class="fa-solid fa-circle-check"></i></span><p>Delivered Emails</p><strong class="counter" data-target="41612">0</strong></article>
+          <article class="stat-card"><span class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></span><p>Failed Emails</p><strong class="counter" data-target="568">0</strong></article>
+          <article class="stat-card"><span class="stat-icon amber"><i class="fa-solid fa-percent"></i></span><p>Delivery Rate</p><strong class="counter" data-target="98" data-suffix="%">0</strong></article>
+        </section>
+
+        <section class="quick-grid" aria-label="Quick actions">
+          <a class="quick-card" href="create-campaign.html"><span><strong>Create Campaign</strong><span>Build and send a new outreach campaign.</span></span><i class="fa-solid fa-arrow-right"></i></a>
+          <a class="quick-card" href="create-campaign.html#uploadContacts"><span><strong>Upload Contacts</strong><span>Import borrower lists and validate emails.</span></span><i class="fa-solid fa-cloud-arrow-up"></i></a>
+          <a class="quick-card" href="failed-emails.html"><span><strong>View Reports</strong><span>Review failed deliveries and retry safely.</span></span><i class="fa-solid fa-chart-simple"></i></a>
+        </section>
+
+        <section class="content-grid analytics-grid" aria-label="Analytics">
+          <article class="panel chart-panel">
+            <div class="section-heading"><div><p class="eyebrow">Monthly</p><h2>Monthly Email Activity</h2></div></div>
+            <div class="chart-box"><canvas id="emailActivityChart"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="section-heading"><div><p class="eyebrow">Performance</p><h2>Campaign Performance</h2></div></div>
+            <div class="chart-box"><canvas id="campaignPerformanceChart"></canvas></div>
+          </article>
+          <article class="panel chart-panel compact-chart">
+            <div class="section-heading"><div><p class="eyebrow">Delivery</p><h2>Delivery vs Failed</h2></div></div>
+            <div class="chart-box"><canvas id="successFailureChart"></canvas></div>
+          </article>
+        </section>
+
+        <section class="content-grid table-grid">
+          <article class="panel table-panel">
+            <div class="section-heading table-heading">
+              <div><p class="eyebrow">Recent Campaigns</p><h2>Latest Outreach</h2></div>
+              <div class="table-tools">
+                <input id="campaignSearch" type="search" placeholder="Search">
+                <select id="statusFilter" aria-label="Filter campaigns by status">
+                  <option>All Status</option><option>Completed</option><option>Sending</option><option>Failed</option><option>Scheduled</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table id="campaignTable">
+                <thead><tr><th>Campaign Name</th><th>Created Date</th><th>Recipients</th><th>Sent</th><th>Delivered</th><th>Failed</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel timeline-panel">
+            <div class="section-heading"><div><p class="eyebrow">Recent Activity</p><h2>Operations Timeline</h2></div></div>
+            <div class="activity-list">
+              <article class="activity-item"><span class="success"><i class="fa-solid fa-check"></i></span><div><strong>Campaign Completed</strong><p>Q3 Working Capital Leads finished with 4,742 delivered emails.</p></div></article>
+              <article class="activity-item"><span class="primary"><i class="fa-solid fa-paper-plane"></i></span><div><strong>Campaign Started</strong><p>Retail Expansion Loan is currently sending through SES.</p></div></article>
+              <article class="activity-item"><span class="warning"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Failed Emails Detected</strong><p>58 contacts need cleanup before the next retry batch.</p></div></article>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="app-footer"><span>Business Loan Marketing Portal</span><span>Version 1.0</span><span>&copy; 2026</span></footer>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Business Loan Marketing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+  <main class="login-shell page-transition">
+    <div class="gradient-field" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+    </div>
+
+    <section class="login-card glass-panel" aria-labelledby="portal-title">
+      <div class="brand-lockup">
+        <div class="logo-mark" aria-hidden="true">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div>
+          <p class="eyebrow">CapitalFlow</p>
+          <h1 id="portal-title">Business Loan Marketing Portal</h1>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <div class="input-shell">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            <input id="email" name="email" type="email" placeholder="admin@capitalflow.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-shell">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button class="icon-button password-toggle" type="button" aria-label="Show password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="check-control">
+            <input type="checkbox" checked>
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="text-link">Forgot Password?</a>
+        </div>
+
+        <button class="primary-button ripple-button" type="submit">
+          <span>Login</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
